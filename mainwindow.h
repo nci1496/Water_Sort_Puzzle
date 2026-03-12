@@ -8,6 +8,8 @@
 #include <QPushButton>
 #include <QLabel>
 
+#include<QStack>
+
 #include "Bottle.h"
 #include "BottleWidget.h"
 
@@ -33,7 +35,11 @@ private slots:
 
     void onBottleClicked(int index);
 
+    //按键功能函数
     void resetGame();
+    void undo();
+    QVector<QVector<int>> saveState();    //供撤回使用
+    void loadState(const QVector<QVector<int>>&state);
 
 private:
 
@@ -42,6 +48,8 @@ private:
     void refreshUI();
 
     bool checkWin();
+
+
 
 private:
 
@@ -57,8 +65,16 @@ private:
 
     QLabel* statusLabel;
 
+    //按键
     QPushButton* resetButton;
+    QPushButton* undoButton;
 
+
+    QStack<QVector<QVector<int>>> history;
+
+    void startPourAnimation(int from,int to,int count,int colorId);
+
+    void animateOneLayer(int from,int to,int remain,int colorId);
 
 private:
     //Ui::MainWindow *ui;//直接new出来一个QWidget，不用原本的

@@ -23,6 +23,10 @@ public:
 
     const QVector<int>& data() const;
 
+    void clear();
+
+    int peekPourCount(const Bottle&target)const;
+
 private:
     QVector<int> liquids;
     int capacity;

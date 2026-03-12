@@ -38,6 +38,36 @@ const QVector<int>& Bottle::data() const
     return liquids;
 }
 
+void Bottle::clear()
+{
+    liquids.clear();
+}
+
+int Bottle::peekPourCount(const Bottle &target) const
+{
+    if(isEmpty()) return 0;
+    if(target.isFull()) return 0;
+
+    if(!target.isEmpty() && topColor()!=target.topColor())
+        return 0;
+
+    int color = topColor();
+
+    int count=0;
+
+    for(int i=liquids.size()-1;i>=0;i--)
+    {
+        if(liquids[i]==color)
+            count++;
+        else
+            break;
+    }
+
+    int space = target.capacity - target.data().size();
+
+    return qMin(count,space);
+}
+
 
 bool Bottle::canPourTo(const Bottle& target) const
 {

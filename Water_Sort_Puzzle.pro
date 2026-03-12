@@ -11,12 +11,15 @@ CONFIG += c++17
 SOURCES += \
     Bottle.cpp \
     BottleWidget.cpp \
+    WaterPieceWidget.cpp \
     main.cpp \
     mainwindow.cpp
 
 HEADERS += \
     Bottle.h \
     BottleWidget.h \
+    Types.h \
+    WaterPieceWidget.h \
     mainwindow.h
 
 FORMS += \

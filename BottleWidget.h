@@ -4,25 +4,11 @@
 #include <QWidget>
 #include "Bottle.h"
 
+#include"Types.h"
+
 class BottleWidget : public QWidget
 {
     Q_OBJECT
-
-public:
-    static QColor colorFromId(int id)
-    {
-        switch(id)
-        {
-        case 0: return Qt::red;
-        case 1: return Qt::blue;
-        case 2: return Qt::green;
-        case 3: return Qt::yellow;
-        case 4: return Qt::magenta;
-        }
-
-        return Qt::gray;
-    }
-
 
 public:
     explicit BottleWidget(QWidget *parent = nullptr);
@@ -46,6 +32,11 @@ private:
     bool selected = false;
 
     int bottleIndex = -1;
+
+    //优化动画
+public://主要是Mainwindow要读取它
+    QRect topLayerRect()const;
+
 };
 
 #endif // BOTTLEWIDGET_H

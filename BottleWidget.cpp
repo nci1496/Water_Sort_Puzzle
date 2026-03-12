@@ -34,6 +34,21 @@ void BottleWidget::mousePressEvent(QMouseEvent *)
     emit clicked(bottleIndex);
 }
 
+QRect BottleWidget::topLayerRect() const
+{
+    if(!bottle){return QRect();}
+
+    int capacity=4;
+
+    QRect rect =this->rect().adjusted(10,10,-10,-10);
+    int layerHeight=rect.height()/capacity;
+    int level = bottle->data().size()-1;
+    if(level<0){level=0;}
+
+    QRect r(rect.left()+2,rect.bottom()-(level+1)*layerHeight,rect.width()-4,layerHeight);
+    return r;
+}
+
 void BottleWidget::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
